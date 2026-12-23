@@ -92,14 +92,14 @@ describe('cortexMessageState', () => {
           status: 'complete',
           cortex_name: 'Google',
           insight:
-            'I read the doc. Short version: the profile is more plausibly O-1A than O-1B if the achievements are framed around business impact and measurable recognition.',
+            'I read the doc. Short version: the river route is the better pick over the hill route if the goal is a flat ride with two rest stops along the way.',
         },
         {
           type: 'cortex_insight',
           status: 'complete',
           cortex_name: 'Deep Research',
           insight:
-            'For a 2026 O-1 assessment, the decisive questions are sustained acclaim, judging/critical role evidence, and whether counsel overstated weak criteria.',
+            'For a weekend ride, the decisive questions are total distance, shade on the trail, and whether the map overstated how smooth the gravel part is.',
         },
       ],
     });
@@ -113,7 +113,7 @@ describe('cortexMessageState', () => {
 
     expect(state.followUp).toBeNull();
     expect(state.canonicalText).toBe(
-      'I read the doc. Short version: the profile is more plausibly O-1A than O-1B if the achievements are framed around business impact and measurable recognition.',
+      'I read the doc. Short version: the river route is the better pick over the hill route if the goal is a flat ride with two rest stops along the way.',
     );
     expect(state.canonicalTextSource).toBe('deferred_fallback');
     expect(state.canonicalTextFallbackReason).toBe('insight_fallback');
@@ -198,7 +198,7 @@ describe('cortexMessageState', () => {
           status: 'complete',
           cortex_name: 'Google',
           insight:
-            'I read the attached file. Short version: the launch plan is split into three tracks with outreach, future-living recon, and GTM workstreams.',
+            'I read the attached file. Short version: the garden plan is split into three tracks with planting, autumn-sowing notes, and pot workstreams.',
         },
       ],
     });
@@ -220,7 +220,7 @@ Holding Examples
 
     expect(state.followUp).toBeNull();
     expect(state.canonicalText).toBe(
-      'I read the attached file. Short version: the launch plan is split into three tracks with outreach, future-living recon, and GTM workstreams.',
+      'I read the attached file. Short version: the garden plan is split into three tracks with planting, autumn-sowing notes, and pot workstreams.',
     );
     expect(state.canonicalTextSource).toBe('deferred_fallback');
     expect(state.canonicalTextFallbackReason).toBe('insight_fallback');
@@ -245,7 +245,7 @@ Holding Examples
           status: 'complete',
           cortex_name: 'Deep Research',
           insight:
-            'The attached brief says the main blocker is pricing clarity before the customer outreach starts next week.',
+            'The attached brief says the main blocker is a missing parts list before the bench assembly starts next week.',
         },
       ],
     });
@@ -258,7 +258,7 @@ Holding Examples
     });
 
     expect(state.canonicalText).toBe(
-      'The attached brief says the main blocker is pricing clarity before the customer outreach starts next week.',
+      'The attached brief says the main blocker is a missing parts list before the bench assembly starts next week.',
     );
     expect(state.canonicalTextSource).toBe('deferred_fallback');
     expect(state.canonicalTextFallbackReason).toBe('insight_fallback');

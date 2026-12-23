@@ -230,10 +230,10 @@ describe('createMemoryTool', () => {
       });
 
       const worldValue = [
-        'Partner: Sam. Met May 25 2022. Recently requested a birthday gift.',
+        'Partner: Sam. Met Jan 10 2015. Recently requested a notebook case.',
         'Ventures:',
-        '- Project Atlas: Decision intelligence for regulated enterprises. prod live. pending DNS/Gemini. Robin call Thu 3PM ET.',
-        'Key people: Morgan (co-founder), Taylor (outreach stalled)',
+        '- Project Atlas: Planting arrangements for community greenhouses. beta live. pending Map/Labels. Robin call Mon 9AM ET.',
+        'Key people: Morgan (translator), Taylor (training started)',
       ].join('\n');
 
       const result = await tool.func({ key: 'world', value: worldValue });
@@ -247,9 +247,9 @@ describe('createMemoryTool', () => {
         }),
       );
       const savedValue = mockSetMemory.mock.calls[0][0].value;
-      expect(savedValue).toContain('Met May 25 2022');
-      expect(savedValue).toContain('birthday gift');
-      expect(savedValue).toContain('pending DNS');
+      expect(savedValue).toContain('Met Jan 10 2015');
+      expect(savedValue).toContain('notebook case');
+      expect(savedValue).toContain('pending Map');
       expect(savedValue).not.toContain('@');
     });
   });

@@ -2759,7 +2759,7 @@ class DispatchTelegramTests(unittest.TestCase):
         self.assertIn("<code>code</code>", rendered)
 
     def test_render_telegram_markdown_inbox_sample(self):
-        text = "**Daily Inbox Check**  \n*America/Toronto, ~7AM*  \n\n**Recent Activity**"
+        text = "**Daily Inbox Check**  \n*America/Chicago, ~9AM*  \n\n**Recent Activity**"
         rendered = dispatch.render_telegram_markdown(text)
         self.assertNotIn("**", rendered)
         self.assertIn("<b>Daily Inbox Check</b>", rendered)
@@ -2950,17 +2950,17 @@ class DispatchTelegramTests(unittest.TestCase):
     # Feature: Scheduler Telegram path must strip internal recall/tool artifacts.
     def test_sanitize_telegram_text_strips_internal_surface_artifacts(self):
         text = """
-<turn timestamp="2026-02-24T13:30:03.504Z" role="user">what should be my priority</turn>
-<turn timestamp="2026-02-24T13:30:36.704Z" role="AI">Passport renewal's on for Thursday.</turn>
+<turn timestamp="2026-01-05T09:00:00.000Z" role="user">what should be my priority</turn>
+<turn timestamp="2026-01-05T09:00:30.000Z" role="AI">Workshop opening's on for Saturday.</turn>
 
 ─────────────────
-Tool: file_search, File: viventium-conversation-recall-1772215565687-75fz28gg4hb.txt
-Anchor: (viventium-conversation-recall-1772215565687-75fz28gg4hb.txt)
+Tool: file_search, File: viventium-conversation-recall-1700000000000-abc123def45.txt
+Anchor: (viventium-conversation-recall-1700000000000-abc123def45.txt)
 Relevance: 1.0967
-Content: <turn timestamp="2026-02-22T23:19:11.562Z" role="AI">Archived text</turn>
+Content: <turn timestamp="2026-01-03T09:00:00.000Z" role="AI">Archived text</turn>
 """
         cleaned = dispatch._sanitize_telegram_text(text)
-        self.assertIn("Passport renewal's on for Thursday.", cleaned)
+        self.assertIn("Workshop opening's on for Saturday.", cleaned)
         self.assertNotIn("what should be my priority", cleaned)
         self.assertNotIn("Tool:", cleaned)
         self.assertNotIn("File:", cleaned)
@@ -2976,10 +2976,10 @@ Content: <turn timestamp="2026-02-22T23:19:11.562Z" role="AI">Archived text</tur
             return {"ok": True}
 
         text = """
-Tool: file_search, File: viventium-conversation-recall-1772215565687-75fz28gg4hb.txt
-Anchor: (viventium-conversation-recall-1772215565687-75fz28gg4hb.txt)
+Tool: file_search, File: viventium-conversation-recall-1700000000000-abc123def45.txt
+Anchor: (viventium-conversation-recall-1700000000000-abc123def45.txt)
 Relevance: 1.1568
-Content: <turn timestamp="2026-02-25T00:00:06.441Z" role="AI">Archived text</turn>
+Content: <turn timestamp="2026-01-06T09:00:00.000Z" role="AI">Archived text</turn>
 """
         with patch.object(dispatch, '_post_json', side_effect=fake_post):
             dispatch._send_telegram_message('tg-1', text, 10)
@@ -2991,35 +2991,35 @@ Content: <turn timestamp="2026-02-25T00:00:06.441Z" role="AI">Archived text</tur
         self.assertNotIn('Relevance:', sent_text)
         self.assertNotIn('<turn', sent_text)
 
-    def test_sanitize_strips_real_heartbeat_leak(self):
-        """Regression: exact artifact pattern that leaked in a previous heartbeat run."""
+    def test_sanitize_strips_recall_blocks_from_heartbeat_text(self):
+        """Recall artifact blocks are stripped while the visible reply is kept."""
         text = (
-            "Flights are locked, team. Momentum is real now. "
-            "Correction: The application path is the actual legal thread.\n\n"
+            "The labels are printed, team. Shelf two is next. "
+            "Correction: the blue roll is the one for the top shelf.\n\n"
             "─────────────────\n"
-            "File: viventium-conversation-recall-1772215565687-75fz28gg4hb.txt\n"
-            "Anchor: (viventium-conversation-recall-1772215565687-75fz28gg4hb.txt)\n"
+            "File: viventium-conversation-recall-1700000000000-abc123def45.txt\n"
+            "Anchor: (viventium-conversation-recall-1700000000000-abc123def45.txt)\n"
             "Relevance: 0.4496\n"
-            "Content: Less granular neighbourhood filtering. Reviews less reliable.\n\n"
+            "Content: The label printer needs a new ribbon soon.\n\n"
             "─────────────────\n"
-            "Tool: file_search, File: viventium-conversation-recall-1772215565687-75fz28gg4hb.txt\n"
-            "Anchor: (viventium-conversation-recall-1772215565687-75fz28gg4hb.txt)\n"
+            "Tool: file_search, File: viventium-conversation-recall-1700000000000-abc123def45.txt\n"
+            "Anchor: (viventium-conversation-recall-1700000000000-abc123def45.txt)\n"
             "Relevance: 1.1568\n"
-            'Content: <turn timestamp="2026-02-25T00:00:06.441Z" '
-            'conversation="f64e64ca-ee18-412a-8ce0-9d13754b979b" role="AI">\n'
-            "Post-Gym Protocol SF Housing: Post-gym, hit Airbnb for Potrero Hill\n"
+            'Content: <turn timestamp="2026-01-06T09:00:00.000Z" '
+            'conversation="00000000-0000-4000-8000-000000000001" role="AI">\n'
+            "Weekly Label Notes: print the shelf labels on Monday\n"
             "</turn>\n\n"
             "─────────────────\n"
-            "File: viventium-conversation-recall-1772215565687-75fz28gg4hb.txt\n"
-            "Anchor: (viventium-conversation-recall-1772215565687-75fz28gg4hb.txt)\n"
+            "File: viventium-conversation-recall-1700000000000-abc123def45.txt\n"
+            "Anchor: (viventium-conversation-recall-1700000000000-abc123def45.txt)\n"
             "Relevance: 0.9082\n"
-            "Content: 100% not going to mission its infested with poop\n\n"
+            "Content: The spare labels are in the hall cupboard\n\n"
             "─────────────────\n"
         )
         cleaned = dispatch._sanitize_telegram_text(text)
         # Model response preserved
-        self.assertIn("Flights are locked, team", cleaned)
-        self.assertIn("application path", cleaned)
+        self.assertIn("The labels are printed, team", cleaned)
+        self.assertIn("blue roll", cleaned)
         # All recall artifacts stripped
         self.assertNotIn("Tool:", cleaned)
         self.assertNotIn("File:", cleaned)
@@ -3029,9 +3029,9 @@ Content: <turn timestamp="2026-02-25T00:00:06.441Z" role="AI">Archived text</tur
         self.assertNotIn("<turn", cleaned)
         self.assertNotIn("</turn>", cleaned)
         self.assertNotIn("conversation-recall", cleaned)
-        self.assertNotIn("infested with poop", cleaned)
+        self.assertNotIn("hall cupboard", cleaned)
         # Preserved assistant turn content (if any) is clean
-        self.assertNotIn("Post-Gym Protocol", cleaned)
+        self.assertNotIn("Weekly Label Notes", cleaned)
 
     def test_sanitize_strips_consecutive_recall_blocks_with_mixed_separators(self):
         """Multiple recall blocks with varied separator patterns all get stripped."""
@@ -3073,19 +3073,16 @@ Content: <turn timestamp="2026-02-25T00:00:06.441Z" role="AI">Archived text</tur
     def test_sanitize_strips_markdownv2_backslash_escapes(self):
         """Regression: models sometimes emit MarkdownV2 escapes that leak as literal backslashes."""
         text = (
-            "You two look class\\. Heading to get roasted, then? "
-            "Avery's glasses are a proper vibe\\. "
-            "Hope the TTC isn't too much of a buzzkill after that Rumble energy earlier\\. "
-            "Enjoy being the best\\-looking founders in the room\\. 🎤🏙️🥂"
+            "The slides are done\\. "
+            "Nice work on the well\\-paced intro\\. 🎉"
         )
         cleaned = dispatch._sanitize_telegram_text(text)
         self.assertNotIn("\\.", cleaned)
         self.assertNotIn("\\-", cleaned)
-        self.assertIn("class.", cleaned)
-        self.assertIn("vibe.", cleaned)
-        self.assertIn("best-looking", cleaned)
-        self.assertIn("room.", cleaned)
-        self.assertIn("🎤🏙️🥂", cleaned)
+        self.assertIn("done.", cleaned)
+        self.assertIn("well-paced", cleaned)
+        self.assertIn("intro.", cleaned)
+        self.assertIn("🎉", cleaned)
 
     def test_sanitize_strips_mixed_markdownv2_escapes(self):
         """MarkdownV2 escapes all 17 special chars — verify we strip them all."""
@@ -3301,10 +3298,10 @@ Content: <turn timestamp="2026-02-25T00:00:06.441Z" role="AI">Archived text</tur
         }
 
         artifact = (
-            "Tool: file_search, File: viventium-conversation-recall-1772215565687-75fz28gg4hb.txt\n"
-            "Anchor: (viventium-conversation-recall-1772215565687-75fz28gg4hb.txt)\n"
+            "Tool: file_search, File: viventium-conversation-recall-1700000000000-abc123def45.txt\n"
+            "Anchor: (viventium-conversation-recall-1700000000000-abc123def45.txt)\n"
             "Relevance: 1.1568\n"
-            "Content: <turn timestamp=\"2026-02-25T00:00:06.441Z\" role=\"AI\">Archived text</turn>"
+            "Content: <turn timestamp=\"2026-01-06T09:00:00.000Z\" role=\"AI\">Archived text</turn>"
         )
 
         with patch.object(

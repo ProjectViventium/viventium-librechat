@@ -939,7 +939,7 @@ describe('fileSearch.js - tuple return validation', () => {
               [
                 {
                   page_content:
-                    'The example program screening covered customer pull, recurring revenue, defensibility, and the internal debrief.',
+                    'The example program screening covered paint samples, recurring layouts, recyclability, and the internal debrief.',
                   metadata: {
                     source: '/path/to/meeting-transcript-summary-target.txt',
                     page: 1,
@@ -980,7 +980,7 @@ describe('fileSearch.js - tuple return validation', () => {
             metadata: {
               meetingTranscriptKind: 'inventory',
               meetingTranscriptInventoryText:
-                '2026-07-10 Example Program Screening: customer pull and internal debrief.',
+                '2026-03-12 Example Program Screening: paint samples and internal debrief.',
             },
           },
           {
@@ -989,7 +989,7 @@ describe('fileSearch.js - tuple return validation', () => {
             metadata: {
               meetingTranscriptKind: 'summary',
               meetingTranscriptDisplayTitle: 'Example Program Screening',
-              meetingTranscriptOriginalFilename: '2026-07-10_1400_Example_Program_Screening.txt',
+              meetingTranscriptOriginalFilename: '2026-03-12_0900_Example_Program_Screening.txt',
               meetingTranscriptOneLineSummary: 'Formal screening followed by an internal debrief.',
             },
           },
@@ -999,14 +999,14 @@ describe('fileSearch.js - tuple return validation', () => {
             metadata: {
               meetingTranscriptKind: 'summary',
               meetingTranscriptDisplayTitle: 'Synthetic product strategy offsite',
-              meetingTranscriptOriginalFilename: '2026-07-07_synthetic_strategy_offsite.txt',
+              meetingTranscriptOriginalFilename: '2026-03-09_synthetic_strategy_offsite.txt',
             },
           },
         ],
       });
 
       const [, artifact] = await fileSearchTool.func({
-        query: 'July 10 example program screening formal review and internal debrief',
+        query: 'March 12 example program screening formal review and internal debrief',
       });
 
       expect(axios.post).toHaveBeenCalledWith(
@@ -1040,7 +1040,7 @@ describe('fileSearch.js - tuple return validation', () => {
               [
                 {
                   page_content:
-                    '10:00 Speaker Alpha and the user discussed SF customer discovery, onboarding risk, and follow-up product notes.',
+                    '10:00 Speaker Alpha and the user discussed UI material selection, packaging risk, and follow-up product notes.',
                   metadata: {
                     file_id: 'meeting_summary:user_1:qa',
                     source: '/path/to/meeting-transcript-summary-qa.txt',
@@ -1086,7 +1086,7 @@ describe('fileSearch.js - tuple return validation', () => {
       );
       expect(artifact.file_search.sources[0].fileId).toBe('meeting_summary:user_1:qa');
       expect(artifact.file_search.sources[0].content).toContain(
-        'Speaker Alpha and the user discussed SF customer discovery',
+        'Speaker Alpha and the user discussed UI material selection',
       );
     });
 
@@ -1172,8 +1172,8 @@ describe('fileSearch.js - tuple return validation', () => {
       process.env.VIVENTIUM_FILE_SEARCH_RESULT_MAX_CHARS_MEETING_TRANSCRIPT = '1200';
       generateShortLivedToken.mockReturnValue('mock-jwt-token');
       const longTranscriptSummary =
-        '10:00 Speaker Alpha described the customer-discovery context. ' +
-        '10:05 Speaker Beta mapped onboarding risks. '.repeat(20) +
+        '10:00 Speaker Alpha described the material-selection context. ' +
+        '10:05 Speaker Beta mapped packaging risks. '.repeat(20) +
         '10:45 Speaker Alpha confirmed the follow-up product-note owner and timing.';
 
       axios.post.mockImplementation((url, body) => {
@@ -1226,7 +1226,7 @@ describe('fileSearch.js - tuple return validation', () => {
       });
 
       const [, artifact] = await fileSearchTool.func({
-        query: 'Speaker Alpha customer discovery onboarding risks follow-up product-note',
+        query: 'Speaker Alpha material selection packaging risks follow-up product-note',
       });
 
       expect(artifact.file_search.sources[0].content).toContain(

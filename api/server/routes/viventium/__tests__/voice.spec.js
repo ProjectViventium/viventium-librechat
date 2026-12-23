@@ -5354,7 +5354,7 @@ describe('/api/viventium/voice/chat', () => {
         'x-viventium-call-secret': 'secret',
         'x-viventium-request-id': 'req-1',
       },
-      body: { text: "i've also improved your voice capabilities a lot today" },
+      body: { text: "i've also arranged your paint combinations a lot today" },
     });
     const secondReq = createMockReq({
       url: '/api/viventium/voice/chat',
@@ -5362,7 +5362,7 @@ describe('/api/viventium/voice/chat', () => {
         'x-viventium-call-secret': 'secret',
         'x-viventium-request-id': 'req-2',
       },
-      body: { text: "everything is on the main branch so you're stable and reliable" },
+      body: { text: "everything is on the top shelf so you're sorted and complete" },
     });
     const firstRes = createMockRes();
     const secondRes = createMockRes();
@@ -5375,7 +5375,7 @@ describe('/api/viventium/voice/chat', () => {
 
     expect(mockAgentControllerCallCount).toBe(1);
     expect(mockLastRequestText).toBe(
-      "i've also improved your voice capabilities a lot today everything is on the main branch so you're stable and reliable",
+      "i've also arranged your paint combinations a lot today everything is on the top shelf so you're sorted and complete",
     );
     expect(firstRes.body.streamId).toBe('stream_voice_1');
     expect(secondRes.body.streamId).toBe('stream_voice_1');

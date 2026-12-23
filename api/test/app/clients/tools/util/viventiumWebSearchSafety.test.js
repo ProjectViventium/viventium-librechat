@@ -6,8 +6,8 @@ const {
 
 describe('viventiumWebSearchSafety', () => {
   test('extractQueryTerms keeps high-signal terms only', () => {
-    expect(extractQueryTerms('Attuned software company AI survey processor')).toEqual([
-      'attuned',
+    expect(extractQueryTerms('Samplex software company AI survey processor')).toEqual([
+      'samplex',
       'survey',
     ]);
   });
@@ -22,8 +22,8 @@ describe('viventiumWebSearchSafety', () => {
 
     expect(
       hasAdultSignals({
-        link: 'https://www.attuned.ai/',
-        title: 'Attuned AI - Give Your Managers Superpowers',
+        link: 'https://www.samplex.example/',
+        title: 'Samplex AI - Keep Your Templates Organized',
       }),
     ).toBe(false);
   });
@@ -34,10 +34,10 @@ describe('viventiumWebSearchSafety', () => {
         organic: [
           {
             position: 1,
-            title: 'Attuned AI - Give Your Managers Superpowers',
-            link: 'https://www.attuned.ai/',
-            snippet: 'AI-powered employee motivation surveys.',
-            attribution: 'attuned.ai',
+            title: 'Samplex AI - Keep Your Templates Organized',
+            link: 'https://www.samplex.example/',
+            snippet: 'AI-powered customer satisfaction surveys.',
+            attribution: 'samplex.example',
           },
           {
             position: 2,
@@ -55,28 +55,31 @@ describe('viventiumWebSearchSafety', () => {
           },
           {
             position: 4,
-            title: 'Attuned | LinkedIn',
-            link: 'https://www.linkedin.com/company/attunedai/',
-            snippet: 'Attuned helps companies build happier workplaces.',
+            title: 'Samplex | LinkedIn',
+            link: 'https://www.linkedin.com/company/samplexai/',
+            snippet: 'Samplex helps companies build clearer worksheets.',
             attribution: 'linkedin.com',
           },
         ],
         topStories: [],
         news: [],
-        references: [{ link: 'https://www.attuned.ai/' }, { link: 'https://www.pornhub.com/' }],
+        references: [
+          { link: 'https://www.samplex.example/' },
+          { link: 'https://www.pornhub.com/' },
+        ],
       },
       {
-        query: 'Attuned software company AI survey processor',
+        query: 'Samplex software company AI survey processor',
         searchProvider: 'searxng',
       },
     );
 
     expect(sanitized.organic.map((result) => result.link)).toEqual([
-      'https://www.attuned.ai/',
-      'https://www.linkedin.com/company/attunedai/',
+      'https://www.samplex.example/',
+      'https://www.linkedin.com/company/samplexai/',
     ]);
     expect(sanitized.organic.map((result) => result.position)).toEqual([1, 2]);
-    expect(sanitized.references).toEqual([{ link: 'https://www.attuned.ai/' }]);
+    expect(sanitized.references).toEqual([{ link: 'https://www.samplex.example/' }]);
   });
 
   test('sanitizeSearchResultData drops irrelevant references when no safe links survive', () => {

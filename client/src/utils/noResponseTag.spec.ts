@@ -57,7 +57,7 @@ describe('filterNoResponseMessagesTree', () => {
     const brewPrompt = mkMessage({
       messageId: 'u1',
       parentMessageId: '00000000-0000-0000-0000-000000000000',
-      text: '<!--viv_internal:brew_begin-->\n## Background Processing (Brewing)\nStrattera monitoring...',
+      text: '<!--viv_internal:brew_begin-->\n## Background Processing (Brewing)\nChecklist monitoring...',
       isCreatedByUser: true,
       children: [
         {

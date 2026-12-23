@@ -6556,7 +6556,7 @@ describe('AgentClient - titleConvo', () => {
           conversationId: 'convo-123',
           parentMessageId: null,
           sender: 'User',
-          text: 'Remember when I shared my lab test results?',
+          text: 'Remember when I shared my bakery notes?',
           isCreatedByUser: true,
         },
       ];

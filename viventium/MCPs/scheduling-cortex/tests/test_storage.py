@@ -84,10 +84,10 @@ class StorageDeliveryLedgerTests(unittest.TestCase):
             storage = ScheduleStorage(StorageConfig(db_path=str(Path(tmpdir) / "schedules.db")))
             storage.create_task(
                 _build_task(
-                    "recommender-task",
+                    "illustrator-task",
                     prompt=(
-                        "Continue the immigration recommendation work by asking which "
-                        "recommender will sign the letter."
+                        "Continue the storybook illustration work by asking which "
+                        "illustrator will draw the covers."
                     ),
                 )
             )
@@ -100,10 +100,10 @@ class StorageDeliveryLedgerTests(unittest.TestCase):
 
             matches = storage.search_tasks(
                 "user-1",
-                query="which recommender should sign first",
+                query="which illustrator should draw first",
             )
 
-            self.assertEqual([task["id"] for task in matches], ["recommender-task"])
+            self.assertEqual([task["id"] for task in matches], ["illustrator-task"])
 
     def test_scheduled_telegram_delivery_claim_is_durable_and_reuses_confirmed_receipt(self):
         with tempfile.TemporaryDirectory() as tmpdir:

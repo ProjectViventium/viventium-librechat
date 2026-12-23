@@ -593,7 +593,7 @@ describe('isWingModeEnabledForRequest', () => {
  * Purpose: The rendering pipeline uses HTML (markdown_to_html), not MarkdownV2.
  * Requesting MarkdownV2 causes models to emit backslash-escaped punctuation
  * (\. \- \!) that passes through the HTML renderer literally.
- * Root cause of: "You two look class\. best\-looking founders\."
+ * Root cause of: "The slides are done\. well\-paced intro\."
  * Added: 2026-02-28
  * === VIVENTIUM END === */
 describe('buildTelegramTextInstructions', () => {

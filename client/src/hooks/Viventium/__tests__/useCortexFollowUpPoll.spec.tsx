@@ -1012,7 +1012,7 @@ describe('useCortexFollowUpPoll', () => {
       conversationId,
       parentMessageId: 'root',
       isCreatedByUser: true,
-      text: 'what is your top advice for me to build wealth in one short line answer',
+      text: 'what is your top advice for me to repot herbs in one short line answer',
       createdAt: new Date(Date.now() + 1000).toISOString(),
       content: [{ type: ContentTypes.TEXT, text: 'question' }] as any,
     } as any;

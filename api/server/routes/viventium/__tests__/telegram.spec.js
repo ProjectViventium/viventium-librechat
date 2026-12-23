@@ -6806,14 +6806,14 @@ describe('/api/viventium/telegram', () => {
             status: 'complete',
             cortex_name: 'Google',
             insight:
-              'I read the doc. Short version: the profile is more plausibly O-1A than O-1B if the achievements are framed around business impact and measurable recognition.',
+              'I read the doc. Short version: the river route is the better pick over the hill route if the goal is a flat ride with two rest stops along the way.',
           },
           {
             type: 'cortex_insight',
             status: 'complete',
             cortex_name: 'Deep Research',
             insight:
-              'For a 2026 O-1 assessment, the decisive questions are sustained acclaim, judging/critical role evidence, and whether counsel overstated weak criteria.',
+              'For a weekend ride, the decisive questions are total distance, shade on the trail, and whether the map overstated how smooth the gravel part is.',
           },
         ],
       },
@@ -6833,7 +6833,7 @@ describe('/api/viventium/telegram', () => {
     expect(res.statusCode).toBe(200);
     expect(res.body.followUp).toBeNull();
     expect(res.body.canonicalText).toBe(
-      'I read the doc. Short version: the profile is more plausibly O-1A than O-1B if the achievements are framed around business impact and measurable recognition.',
+      'I read the doc. Short version: the river route is the better pick over the hill route if the goal is a flat ride with two rest stops along the way.',
     );
     expect(res.body.canonicalTextSource).toBe('deferred_fallback');
     expect(res.body.canonicalTextFallbackReason).toBe('insight_fallback');

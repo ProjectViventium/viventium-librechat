@@ -22,8 +22,9 @@ describe('formatAgentMessages tool failure normalization', () => {
             tool_call: {
               id: 'call_1',
               name: Tools.file_search,
-              args: '{"query":"second evidence document"}',
-              output: 'File search encountered errors or timed out. Please try again or rephrase your query.',
+              args: '{"query":"second painting document"}',
+              output:
+                'File search encountered errors or timed out. Please try again or rephrase your query.',
             },
           },
         ],
@@ -50,7 +51,7 @@ describe('formatAgentMessages tool failure normalization', () => {
             tool_call: {
               id: 'call_2',
               name: Tools.web_search,
-              args: '{"query":"latest o-1 criteria"}',
+              args: '{"query":"latest trail closures"}',
               output: 'No safe relevant web results found for this query.',
             },
           },

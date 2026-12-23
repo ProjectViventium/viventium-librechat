@@ -242,30 +242,30 @@ describe('memory policy', () => {
       const prepared = prepareMemoryValueForWrite({
         key: 'world',
         value: [
-          'Partner: Sam. Met May 25 2022. Recently requested a birthday gift.',
+          'Partner: Sam. Met Jan 10 2015. Recently requested a notebook case.',
           'Ventures:',
-          '- Project Atlas: Decision intelligence for regulated enterprises. prod live. pending DNS/Gemini. Alex call Thu 3PM ET.',
-          'Key people: Morgan (co-founder), Robin (CEO, Thu 3PM), Taylor (outreach stalled)',
+          '- Project Atlas: Planting arrangements for community greenhouses. beta live. pending Map/Labels. Alex call Mon 9AM ET.',
+          'Key people: Morgan (translator), Robin (DBA, Mon 9AM), Taylor (training started)',
         ].join('\n'),
         keyLimits: { world: 120 },
       });
 
       expect(prepared.compacted).toBe(true);
-      expect(prepared.value).toContain('Met May 25 2022');
-      expect(prepared.value).toContain('Decision intelligence for regulated enterprises');
-      expect(prepared.value).not.toContain('birthday gift');
-      expect(prepared.value).not.toContain('pending DNS');
-      expect(prepared.value).not.toContain('Thu 3PM');
+      expect(prepared.value).toContain('Met Jan 10 2015');
+      expect(prepared.value).toContain('Planting arrangements for community greenhouses');
+      expect(prepared.value).not.toContain('notebook case');
+      expect(prepared.value).not.toContain('pending Map');
+      expect(prepared.value).not.toContain('Mon 9AM');
       expect(prepared.value).not.toContain('@');
       expect(prepared.tokenCount).toBeLessThanOrEqual(120);
     });
 
     it('compacts near-budget world memory during maintenance', () => {
       const original = [
-        'Partner: Sam. Met May 25 2022. Recently requested a birthday gift.',
+        'Partner: Sam. Met Jan 10 2015. Recently requested a notebook case.',
         'Ventures:',
-        '- Project Atlas: Decision intelligence for regulated enterprises. prod live. pending DNS/Gemini.',
-        'Key people: Morgan (co-founder), Taylor (outreach stalled)',
+        '- Project Atlas: Planting arrangements for community greenhouses. beta live. pending Map/Labels.',
+        'Key people: Morgan (translator), Taylor (training started)',
         '_updated: 2026-03-18',
       ].join('\n');
 
@@ -290,25 +290,25 @@ describe('memory policy', () => {
       expect(worldUpdate?.reason).toBe(
         'Compacted world to durable relationships and venture identity',
       );
-      expect(worldUpdate?.value).toContain('Met May 25 2022');
-      expect(worldUpdate?.value).toContain('birthday gift');
-      expect(worldUpdate?.value).toContain('pending DNS');
+      expect(worldUpdate?.value).toContain('Met Jan 10 2015');
+      expect(worldUpdate?.value).toContain('notebook case');
+      expect(worldUpdate?.value).toContain('pending Map');
       expect(worldUpdate?.value).not.toContain('@');
     });
 
     it('keeps arbitrary relationship content when compacting world', () => {
       const compacted = compactWorldValue(
         [
-          'Partner: Sam. Met May 25 2022 (first date: AI singularity). Married Dec 2025 Cancun. Recently requested a birthday gift.',
+          'Partner: Sam. Met Jan 10 2015 (first talk: UI foundations). Married Jun 2018 Oakton. Recently requested a notebook case.',
           '_updated: 2026-03-18',
         ].join('\n'),
         new Date('2026-03-24T00:00:00.000Z'),
         200,
       );
 
-      expect(compacted).toContain('Met May 25 2022');
-      expect(compacted).toContain('Married Dec 2025 Cancun');
-      expect(compacted).toContain('birthday gift');
+      expect(compacted).toContain('Met Jan 10 2015');
+      expect(compacted).toContain('Married Jun 2018 Oakton');
+      expect(compacted).toContain('notebook case');
     });
   });
 
@@ -321,7 +321,7 @@ describe('memory policy', () => {
             tokenCount: 120,
             value: [
               "What I've noticed:",
-              '- Overwhelmed: one clear next > options.',
+              '- Preferences: one brief list > options.',
               '- Wake loops 20x+ {NTA} with tool auth errors.',
               '',
               'What works:',
@@ -339,8 +339,8 @@ describe('memory policy', () => {
               '    - "Wake loop 1"',
               '',
               '- domain: business_execution',
-              '  observation: "Strong on product and strategy, slower on people-heavy sales"',
-              '  confidence: high | first_seen: 2026-01-22 | last_seen: 2026-03-05',
+              '  observation: "Strong on samples and drafting, slower on number-heavy forms"',
+              '  confidence: high | first_seen: 2020-02-01 | last_seen: 2020-06-01',
               '  evidence:',
               '    - "Priority release ready"',
               '    - "Platform milestone locked"',
@@ -353,7 +353,7 @@ describe('memory policy', () => {
             value: [
               '- thread: scheduling_cortex',
               '  status: done | started: 2026-02-09 | last_worked: 2026-03-01',
-              '  direction: "Regional monitor discontinued 03-01 after repeated quiet-state wake loops."',
+              '  direction: "Seasonal tracker discontinued 03-01 after repeated quiet-state wake loops."',
               '  next: None.',
               '',
               '- thread: viventium_projects_feature',
@@ -368,8 +368,8 @@ describe('memory policy', () => {
             tokenCount: 260,
             value: [
               'Priority tracks:',
-              '- Track1 Money: Large planning block with repeated checks 26x+ and no new data.',
-              'Open loops: repeated checks, no new data, SF housing, Viventium',
+              '- Track1 Study: Large planning block with repeated checks 26x+ and no new data.',
+              'Open loops: repeated checks, no new data, UI palette, Viventium',
               '_updated: 2026-03-09',
               '_expires: 2026-03-16',
             ].join('\n'),
@@ -378,7 +378,7 @@ describe('memory policy', () => {
             key: 'working',
             tokenCount: 94,
             value: [
-              'NOW (2026-03-09 Mon 11:44AM Toronto): Workspace. Repeated internal checks (DNS review, release announcement, OAuth tests) x7+ all {NTA} no new data.',
+              'NOW (2026-03-09 Mon 10:00AM Midtown): Workspace. Repeated internal checks (DNS review, release announcement, OAuth tests) x7+ all {NTA} no new data.',
               '_updated: 2026-03-09 | _stale_after: 2026-03-10 | _expires: 2026-03-12',
             ].join('\n'),
           },

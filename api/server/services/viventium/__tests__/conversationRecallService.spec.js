@@ -574,7 +574,7 @@ describe('conversationRecallService', () => {
           conversationId: 'conv_real',
           createdAt: '2026-02-19T00:02:00.000Z',
           isCreatedByUser: true,
-          text: 'Lab follow-up: ferritin was 32 and LDL was 165.',
+          text: 'Bakery note: the back oven fits 6 trays at once.',
         },
       ]),
     );
@@ -593,7 +593,7 @@ describe('conversationRecallService', () => {
     await service.refreshConversationRecallForUser({ userId: 'user_1' });
 
     const writtenCorpus = mockWriteFile.mock.calls[0][1];
-    expect(writtenCorpus).toContain('Lab follow-up: ferritin was 32 and LDL was 165.');
+    expect(writtenCorpus).toContain('Bakery note: the back oven fits 6 trays at once.');
     expect(writtenCorpus).toContain('<semantic_context>');
     expect(writtenCorpus).toContain('<episodic_context>');
     expect(writtenCorpus).toContain('<turn timestamp=');
@@ -816,7 +816,7 @@ describe('conversationRecallService', () => {
         conversationId: 'conv_real',
         createdAt: '2026-02-19T00:02:00.000Z',
         isCreatedByUser: true,
-        text: 'Lab follow-up: ferritin was 32 and LDL was 165.',
+        text: 'Bakery note: the back oven fits 6 trays at once.',
       },
     ]);
     mockMessageFind.mockReturnValue(messageQuery);
@@ -863,7 +863,7 @@ describe('conversationRecallService', () => {
           conversationId: 'conv_agent_1',
           createdAt: '2026-02-19T00:00:00.000Z',
           isCreatedByUser: true,
-          text: 'Agent-scoped lab follow-up: LDL 165, HDL 42, triglycerides 110.',
+          text: 'Agent-scoped bakery note: 6 trays, 2 racks, 1 cooling shelf.',
         },
       ]),
     );
@@ -913,7 +913,7 @@ describe('conversationRecallService', () => {
           conversationId: 'conv_1',
           createdAt: '2026-02-19T00:00:00.000Z',
           isCreatedByUser: true,
-          text: 'Global recall: ferritin 32 and glucose 91 from prior panel.',
+          text: 'Global recall: 4 sacks of flour came with the latest order.',
         },
       ]),
     );

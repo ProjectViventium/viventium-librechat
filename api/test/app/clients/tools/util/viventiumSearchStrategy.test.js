@@ -17,7 +17,7 @@ const {
 describe('viventiumSearchStrategy', () => {
   test('planSearchQueries condenses broad prompts into focused variants', () => {
     const planned = planSearchQueries(
-      'yo check HN and other up to date places to see where most Founders live in Bay Area. I need to find out as of TODAY MARCH 2026 where founders in my stage are concentrated so I book my stay there. deep research',
+      'Check HN and other up to date sources for which Bay Area neighborhoods host the most founders meetups as of March 2026, then compare the three busiest areas and note what each one is known for. deep research',
     );
 
     expect(planned[0]).toContain('bay area');
@@ -28,7 +28,7 @@ describe('viventiumSearchStrategy', () => {
 
   test('buildCondensedQuery removes broad prompt filler while preserving signal', () => {
     const condensed = buildCondensedQuery(
-      'As of March 2026, where in San Francisco are AI founders at pre-seed or seed stage clustering: Hayes Valley, SoMa, Mission, Dogpatch, or Potrero? Use Hacker News and current sources.',
+      'As of March 2026, where in San Francisco are AI founders clustering: Hayes Valley, SoMa, Mission, Dogpatch, or Potrero? Use Hacker News and current sources.',
     );
 
     expect(condensed).toContain('san francisco');
@@ -73,7 +73,7 @@ describe('viventiumSearchStrategy', () => {
       },
       {
         query:
-          'As of March 2026, where in San Francisco are AI founders at pre-seed or seed stage clustering: Hayes Valley, SoMa, Mission, Dogpatch, or Potrero? Use Hacker News and current sources.',
+          'As of March 2026, where in San Francisco are AI founders clustering: Hayes Valley, SoMa, Mission, Dogpatch, or Potrero? Use Hacker News and current sources.',
         searchProvider: 'searxng',
       },
     );
@@ -167,7 +167,7 @@ describe('viventiumSearchStrategy', () => {
       },
       {
         query:
-          'As of March 2026, where in San Francisco are AI founders at pre-seed or seed stage clustering: Hayes Valley, SoMa, Mission, Dogpatch, or Potrero? Use Hacker News and current sources.',
+          'As of March 2026, where in San Francisco are AI founders clustering: Hayes Valley, SoMa, Mission, Dogpatch, or Potrero? Use Hacker News and current sources.',
         searchProvider: 'searxng',
       },
     );

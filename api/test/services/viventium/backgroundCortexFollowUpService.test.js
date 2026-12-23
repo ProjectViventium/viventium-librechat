@@ -364,30 +364,30 @@ describe('BackgroundCortexFollowUpService', () => {
 
   test('cleanFallbackInsightText strips operational scheduler paragraphs', () => {
     const text = cleanFallbackInsightText(
-      'Tuesday 7PM UTC. Evening reset.\n\nRepeated "Wake" prompts across 20+ turns today, hitting tool auth walls each time.',
+      'Tuesday 1PM UTC. Weekday recap.\n\nRepeated "Wake" prompts across 20+ turns today, hitting tool auth walls each time.',
     );
-    expect(text).toBe('Tuesday 7PM UTC. Evening reset.');
+    expect(text).toBe('Tuesday 1PM UTC. Weekday recap.');
   });
 
   test('cleanFallbackInsightText strips reconnect and auth-expiry chatter', () => {
     const text = cleanFallbackInsightText(
-      'The operations contact sent the project onboarding invite for April 1 at 10 AM Pacific.\n\nGoogle auth is stale, so Gmail could not be verified tonight without reconnect.',
+      'The choir director sent the spring rehearsal invite for June 1 at noon in the main hall.\n\nGoogle auth is stale, so Gmail could not be verified tonight without reconnect.',
     );
     expect(text).toBe(
-      'The operations contact sent the project onboarding invite for April 1 at 10 AM Pacific.',
+      'The choir director sent the spring rehearsal invite for June 1 at noon in the main hall.',
     );
   });
 
   test('cleanFallbackInsightText strips generic no-access live tool chatter', () => {
     const text = cleanFallbackInsightText(
-      'It is Thursday night in UTC.\n\nI checked what I could live here, but I do not have working Google/MS calendar, inbox, or schedule tools available in this run to verify anything important there.\n\nTomorrow still looks manageable.',
+      'It is Saturday night in UTC.\n\nI checked what I could live here, but I do not have working Google/MS calendar, inbox, or schedule tools available in this run to verify anything important there.\n\nTomorrow still looks manageable.',
     );
-    expect(text).toBe('It is Thursday night in UTC.\n\nTomorrow still looks manageable.');
+    expect(text).toBe('It is Saturday night in UTC.\n\nTomorrow still looks manageable.');
   });
 
   test('cleanFallbackInsightText strips live-check and unauthenticated availability chatter', () => {
     const text = cleanFallbackInsightText(
-      'Fri Mar 27, 2026, 2:03 AM UTC — weekday; I couldn’t live-check Outlook inbox/calendar or Gmail in this run.\n\nOutlook inbox/calendar unavailable here, and Gmail appears unauthenticated.',
+      'Mon Jan 12, 2026, 9:03 AM UTC — weekday; I couldn’t live-check Outlook inbox/calendar or Gmail in this run.\n\nOutlook inbox/calendar unavailable here, and Gmail appears unauthenticated.',
     );
     expect(text).toBe('');
   });
@@ -415,12 +415,12 @@ describe('BackgroundCortexFollowUpService', () => {
           insight:
             'Could not perform the requested live checks because no MS365/Google tools are available in this chat, and I won’t invent inbox/calendar results.{NTA}',
         },
-        { insight: 'Tuesday 9PM UTC. Day wrapped, tomorrow design/review blocks locked.' },
+        { insight: 'Tuesday 4PM UTC. Kit wrapped, tomorrow sketch/colour blocks locked.' },
       ],
       hasErrors: false,
       scheduleId: 'schedule-1',
     });
-    expect(text).toBe('Tuesday 9PM UTC. Day wrapped, tomorrow design/review blocks locked.');
+    expect(text).toBe('Tuesday 4PM UTC. Kit wrapped, tomorrow sketch/colour blocks locked.');
   });
 
   test('formatFollowUpText skips empty insight strings', () => {
@@ -437,24 +437,24 @@ describe('BackgroundCortexFollowUpService', () => {
         {
           cortexName: 'Confirmation Bias',
           insight:
-            'A lawyer might be overselling one criterion here, but this is still just a high-level caution.',
+            'A guidebook might be overselling one viewpoint here, but this is still just a high-level caution.',
         },
         {
           cortexName: 'Google',
           insight:
-            'I read the doc. Short version: the profile is more plausibly O-1A than O-1B if the achievements are framed around business impact and measurable recognition.',
+            'I read the doc. Short version: the river route is the better pick over the hill route if the goal is a flat ride with two rest stops along the way.',
         },
         {
           cortexName: 'Deep Research',
           insight:
-            'For a 2026 O-1 assessment, the decisive questions are sustained acclaim, judging/critical role evidence, and whether counsel overstated weak criteria.',
+            'For a weekend ride, the decisive questions are total distance, shade on the trail, and whether the map overstated how smooth the gravel part is.',
         },
       ],
       allowMultiInsightBestEffort: true,
     });
 
     expect(text).toBe(
-      'I read the doc. Short version: the profile is more plausibly O-1A than O-1B if the achievements are framed around business impact and measurable recognition.',
+      'I read the doc. Short version: the river route is the better pick over the hill route if the goal is a flat ride with two rest stops along the way.',
     );
   });
 
@@ -464,12 +464,12 @@ describe('BackgroundCortexFollowUpService', () => {
         {
           cortexName: 'Background Analysis',
           insight:
-            'Thursday night in UTC. The continuity thread is alive, but there are a few stale signals from last week mixed in.',
+            'Saturday night in UTC. The continuity thread is alive, but there are a few stale signals from last week mixed in.',
         },
         {
           cortexName: 'MS365',
           insight:
-            'The operations contact sent the project onboarding invite for April 1 at 10 AM Pacific. The application thread is moving.',
+            'The choir director sent the spring rehearsal invite for June 1 at noon in the main hall. The seating thread is moving.',
         },
         {
           cortexName: 'Google',
@@ -482,7 +482,7 @@ describe('BackgroundCortexFollowUpService', () => {
     });
 
     expect(text).toBe(
-      'The operations contact sent the project onboarding invite for April 1 at 10 AM Pacific. The application thread is moving.',
+      'The choir director sent the spring rehearsal invite for June 1 at noon in the main hall. The seating thread is moving.',
     );
   });
 
@@ -492,17 +492,17 @@ describe('BackgroundCortexFollowUpService', () => {
         {
           cortexName: 'Background Analysis',
           insight:
-            'Thursday, 9 PM UTC. End of the work week push.\n\nMemory has a gap from mid-March, so continuity is imperfect tonight.',
+            'Sunday, 6 PM UTC. Quiet end to the week.\n\nMemory has a gap from early this month, so continuity is imperfect tonight.',
         },
         {
           cortexName: 'MS365',
           insight:
-            'It’s Thursday night in UTC — late enough for companion mode, not push mode.\n\nA couple unread Outlook threads look real, not noise: one about login/cost questions, and one with an attachment. Tomorrow starts with a 10:00am strategy connect, then team standup at 3:00pm.',
+            'It’s Sunday evening in UTC — a calm slot, so this stays short.\n\nThree unread Outlook threads look worth a reply: a room booking, a shared recipe list, and one with an attachment from the book club. Tomorrow has a single meeting, the 9:00am planning standup.',
         },
         {
           cortexName: 'Google',
           insight:
-            'It’s Thursday night, 9:04 PM UTC — weekday energy, so light touch.\n\nI checked what I could live here, but I don’t have working Google/MS calendar, inbox, or schedule tools available in this run to verify anything important there.\n\nNow: nothing live is telling me there’s an urgent fire.',
+            'It’s Sunday evening, 6:00 PM UTC — slow pace, so light touch.\n\nI checked what I could live here, but I don’t have working Google/MS calendar, inbox, or schedule tools available in this run to verify anything important there.\n\nNow: nothing live is telling me there’s an urgent fire.',
         },
       ],
       scheduleId: 'schedule-1',
@@ -510,7 +510,7 @@ describe('BackgroundCortexFollowUpService', () => {
     });
 
     expect(text).toBe(
-      'It’s Thursday night in UTC — late enough for companion mode, not push mode.\n\nA couple unread Outlook threads look real, not noise: one about login/cost questions, and one with an attachment. Tomorrow starts with a 10:00am strategy connect, then team standup at 3:00pm.',
+      'It’s Sunday evening in UTC — a calm slot, so this stays short.\n\nThree unread Outlook threads look worth a reply: a room booking, a shared recipe list, and one with an attachment from the book club. Tomorrow has a single meeting, the 9:00am planning standup.',
     );
   });
 
@@ -529,7 +529,7 @@ describe('BackgroundCortexFollowUpService', () => {
           configured_tools: 2,
           completed_tool_calls: 3,
           insight:
-            'I checked the inbox live: one unread Microsoft DMARC aggregate report arrived today at 10:52 AM UTC.',
+            'I checked the inbox live: one unread Riverside meter aggregate report arrived today at 10:00 AM UTC.',
         },
       ],
       scheduleId: 'schedule-1',
@@ -537,7 +537,7 @@ describe('BackgroundCortexFollowUpService', () => {
     });
 
     expect(text).toBe(
-      'I checked the inbox live: one unread Microsoft DMARC aggregate report arrived today at 10:52 AM UTC.',
+      'I checked the inbox live: one unread Riverside meter aggregate report arrived today at 10:00 AM UTC.',
     );
   });
 
@@ -547,12 +547,12 @@ describe('BackgroundCortexFollowUpService', () => {
         {
           cortexName: 'MS365',
           insight:
-            'Fri, Mar 27, 2026, 2:04 AM UTC — weekday; Outlook/Gmail live check unavailable in this run, so I can only confirm date/time/timezone/day type.',
+            'Mon, Jan 12, 2026, 9:04 AM UTC — weekday; Outlook/Gmail live check unavailable in this run, so I can only confirm date/time/timezone/day type.',
         },
         {
           cortexName: 'Google',
           insight:
-            'Fri Mar 27, 2026, 2:04 AM UTC — weekday; Gmail/Outlook inbox and calendar aren’t available in this run, so I can’t check them live.',
+            'Mon Jan 12, 2026, 9:04 AM UTC — weekday; Gmail/Outlook inbox and calendar aren’t available in this run, so I can’t check them live.',
         },
       ],
       scheduleId: 'schedule-1',
@@ -737,7 +737,7 @@ describe('BackgroundCortexFollowUpService', () => {
           {
             cortexName: 'Pattern Recognition',
             insight:
-              'Earlier today you already decided the on-site visit is optional for the reporting launch and more of a morale trip.',
+              'Earlier today you already decided the spare monitor stays in storage until the new desk arrives next month.',
           },
         ],
       },
@@ -1175,7 +1175,7 @@ describe('BackgroundCortexFollowUpService', () => {
           cortex_id: 'agent_123',
           cortex_name: 'Red Team',
           status: 'complete',
-          insight: 'Workflow fit is the main risk.',
+          insight: 'Seasonal fit is the main risk.',
         },
       ],
       metadata: {
@@ -1188,7 +1188,7 @@ describe('BackgroundCortexFollowUpService', () => {
 
     Run.create.mockResolvedValueOnce({
       processStream: jest.fn(
-        async () => 'The real risk is workflow fit, not transcription quality.',
+        async () => 'The real risk is seasonal fit, not fertilization quality.',
       ),
     });
 
@@ -1199,7 +1199,7 @@ describe('BackgroundCortexFollowUpService', () => {
       agent: { id: 'agent_123', provider: 'openai', model: 'gpt-5.4', model_parameters: {} },
       insightsData: {
         cortexCount: 1,
-        insights: [{ cortexName: 'Red Team', insight: 'Workflow fit is the main risk.' }],
+        insights: [{ cortexName: 'Red Team', insight: 'Seasonal fit is the main risk.' }],
       },
       recentResponse: '',
       forceVisibleFollowUp: true,
@@ -1210,12 +1210,12 @@ describe('BackgroundCortexFollowUpService', () => {
       req,
       expect.objectContaining({
         messageId: 'm-parent',
-        text: 'The real risk is workflow fit, not transcription quality.',
+        text: 'The real risk is seasonal fit, not fertilization quality.',
         unfinished: false,
         error: false,
         content: expect.arrayContaining([
           expect.objectContaining({ type: 'cortex_insight', cortex_id: 'agent_123' }),
-          { type: 'text', text: 'The real risk is workflow fit, not transcription quality.' },
+          { type: 'text', text: 'The real risk is seasonal fit, not fertilization quality.' },
         ]),
         metadata: expect.objectContaining({
           viventium: expect.objectContaining({
@@ -1236,7 +1236,7 @@ describe('BackgroundCortexFollowUpService', () => {
         messageId: 'm-parent',
         conversationId: 'c-123',
         parentMessageId: 'u-message',
-        text: 'The real risk is workflow fit, not transcription quality.',
+        text: 'The real risk is seasonal fit, not fertilization quality.',
         unfinished: false,
         error: false,
       }),
@@ -1394,14 +1394,14 @@ describe('BackgroundCortexFollowUpService', () => {
           cortex_id: 'google-1',
           status: 'complete',
           insight:
-            'I read the doc. Short version: the profile is more plausibly O-1A than O-1B if the achievements are framed around business impact and measurable recognition.',
+            'I read the doc. Short version: the river route is the better pick over the hill route if the goal is a flat ride with two rest stops along the way.',
         },
         {
           type: 'cortex_insight',
           cortex_id: 'research-1',
           status: 'complete',
           insight:
-            'For a 2026 O-1 assessment, the decisive questions are sustained acclaim, judging/critical role evidence, and whether counsel overstated weak criteria.',
+            'For a weekend ride, the decisive questions are total distance, shade on the trail, and whether the map overstated how smooth the gravel part is.',
         },
       ],
       metadata: {
@@ -1427,12 +1427,12 @@ describe('BackgroundCortexFollowUpService', () => {
           {
             cortexName: 'Google',
             insight:
-              'I read the doc. Short version: the profile is more plausibly O-1A than O-1B if the achievements are framed around business impact and measurable recognition.',
+              'I read the doc. Short version: the river route is the better pick over the hill route if the goal is a flat ride with two rest stops along the way.',
           },
           {
             cortexName: 'Deep Research',
             insight:
-              'For a 2026 O-1 assessment, the decisive questions are sustained acclaim, judging/critical role evidence, and whether counsel overstated weak criteria.',
+              'For a weekend ride, the decisive questions are total distance, shade on the trail, and whether the map overstated how smooth the gravel part is.',
           },
         ],
       },
@@ -1464,7 +1464,7 @@ describe('BackgroundCortexFollowUpService', () => {
       expect.objectContaining({
         conversationId: 'c-123',
         parentMessageId: 'm-parent',
-        text: 'I read the doc. Short version: the profile is more plausibly O-1A than O-1B if the achievements are framed around business impact and measurable recognition.',
+        text: 'I read the doc. Short version: the river route is the better pick over the hill route if the goal is a flat ride with two rest stops along the way.',
       }),
       expect.any(Object),
     );
@@ -1472,7 +1472,7 @@ describe('BackgroundCortexFollowUpService', () => {
       expect.objectContaining({
         conversationId: 'c-123',
         parentMessageId: 'm-parent',
-        text: 'I read the doc. Short version: the profile is more plausibly O-1A than O-1B if the achievements are framed around business impact and measurable recognition.',
+        text: 'I read the doc. Short version: the river route is the better pick over the hill route if the goal is a flat ride with two rest stops along the way.',
       }),
     );
     expect(msg.messageId).not.toBe('m-parent');
@@ -1619,7 +1619,7 @@ describe('BackgroundCortexFollowUpService', () => {
           cortex_id: 'ms365-1',
           status: 'complete',
           insight:
-            'The operations contact sent the project onboarding invite for April 1 at 10 AM Pacific. The application thread is moving.',
+            'The choir director sent the spring rehearsal invite for June 1 at noon in the main hall. The seating thread is moving.',
         },
         {
           type: 'cortex_insight',
@@ -1654,7 +1654,7 @@ describe('BackgroundCortexFollowUpService', () => {
           {
             cortexName: 'MS365',
             insight:
-              'The operations contact sent the project onboarding invite for April 1 at 10 AM Pacific. The application thread is moving.',
+              'The choir director sent the spring rehearsal invite for June 1 at noon in the main hall. The seating thread is moving.',
           },
           {
             cortexName: 'Google',
@@ -1692,7 +1692,7 @@ describe('BackgroundCortexFollowUpService', () => {
       expect.objectContaining({
         conversationId: 'c-123',
         parentMessageId: 'm-parent',
-        text: 'The operations contact sent the project onboarding invite for April 1 at 10 AM Pacific. The application thread is moving.',
+        text: 'The choir director sent the spring rehearsal invite for June 1 at noon in the main hall. The seating thread is moving.',
       }),
       expect.any(Object),
     );
@@ -1700,7 +1700,7 @@ describe('BackgroundCortexFollowUpService', () => {
       expect.objectContaining({
         conversationId: 'c-123',
         parentMessageId: 'm-parent',
-        text: 'The operations contact sent the project onboarding invite for April 1 at 10 AM Pacific. The application thread is moving.',
+        text: 'The choir director sent the spring rehearsal invite for June 1 at noon in the main hall. The seating thread is moving.',
       }),
     );
     expect(msg.messageId).not.toBe('m-parent');
@@ -2540,7 +2540,7 @@ describe('BackgroundCortexFollowUpService', () => {
         model_parameters: { max_output_tokens: 144 },
       },
       insightsData: {
-        insights: [{ cortexName: 'Pattern Recognition', insight: 'Evening reset is real.' }],
+        insights: [{ cortexName: 'Pattern Recognition', insight: 'Weekday recap is real.' }],
       },
       recentResponse: 'Checking now.',
       runId: 'run-2',

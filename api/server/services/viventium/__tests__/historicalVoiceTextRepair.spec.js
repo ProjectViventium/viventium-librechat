@@ -17,9 +17,9 @@ describe('historical voice text repair', () => {
     ).toBe("I'mI'm here here.. Tell Tell me me what's what's going going on on..");
     expect(
       normalizeHistoricalVoiceText(
-        'ThatThat hits hits hard hard.. Leaving Leaving a a place place you you love love.',
+        'ThatThat sits sits well well.. Packing Packing a a crate crate you you like like.',
       ),
-    ).toBe('ThatThat hits hits hard hard.. Leaving Leaving a a place place you you love love.');
+    ).toBe('ThatThat sits sits well well.. Packing Packing a a crate crate you you like like.');
   });
 
   it('does not rewrite ordinary emphasis with a single repeated word', () => {

@@ -1355,7 +1355,7 @@ describe('formatFollowUpPrompt', () => {
         {
           cortexName: 'Pattern Recognition',
           insight:
-            'Earlier today you already decided the on-site visit is optional for the reporting launch. Is the deployment still blocked?',
+            'Earlier today you already decided the spare monitor stays in storage until the new desk arrives. Is the deployment still blocked?',
         },
       ],
       recentResponse: "Alright, I'm listening.",
@@ -1426,16 +1426,16 @@ describe('formatFollowUpPrompt', () => {
 
   test('shows the follow-up model newer conversation context when the thread moved on', () => {
     const prompt = formatFollowUpPrompt({
-      insights: [{ cortexName: 'worker', insight: 'The venue doors opened at 8 PM.' }],
-      recentResponse: "You're not late.",
-      continuationContext: 'User: I am already getting ready now.\nAssistant: You have time.',
+      insights: [{ cortexName: 'worker', insight: 'The stall gates opened at 9 AM.' }],
+      recentResponse: "You're all set.",
+      continuationContext: 'User: I am already packing seeds now.\nAssistant: You have room.',
       voiceMode: false,
       surface: '',
     });
 
     expect(prompt).toContain('Here is the earlier response this follow-up belongs to');
     expect(prompt).toContain('## Current Conversation State');
-    expect(prompt).toContain('User: I am already getting ready now.');
+    expect(prompt).toContain('User: I am already packing seeds now.');
     expect(prompt).toContain('If it is stale, redundant, already resolved');
     expect(prompt).toContain(
       'These newer visible messages were exchanged before this follow-up decision',
@@ -1647,7 +1647,7 @@ describe('resolveFollowUpPersistenceText', () => {
           {
             cortexName: 'Pattern Recognition',
             insight:
-              'Earlier today you already decided the on-site visit is optional for the reporting launch and more of a morale trip.',
+              'Earlier today you already decided the spare monitor stays in storage until the new desk arrives next month.',
           },
         ],
       },
@@ -1846,12 +1846,12 @@ describe('resolveFollowUpPersistenceText', () => {
           {
             cortexName: 'Confirmation Bias',
             insight:
-              'This plan depends on one enthusiastic prospect, so the next move is validation before building.',
+              'This plan depends on one enthusiastic gardener, so the next move is validation before building.',
           },
           {
             cortexName: 'Red Team',
             insight:
-              'The strongest risk is workflow fit: generic transcription spend does not prove a PE-specific product budget.',
+              'The strongest risk is seasonal fit: generic fertilization spend does not prove a fern-specific nursery budget.',
           },
         ],
       },
@@ -1861,7 +1861,7 @@ describe('resolveFollowUpPersistenceText', () => {
       generationFailed: true,
     });
 
-    expect(result.text).toContain('generic transcription spend');
+    expect(result.text).toContain('generic fertilization spend');
     expect(result.decision.selectedStrategy).toBe('best_visible_insight');
     expect(result.decision.suppressionReason).toBe('');
   });
@@ -1924,9 +1924,9 @@ describe('resolveFollowUpPersistenceText', () => {
 
   test('keeps moved-on generated follow-up text when the main agent finds it useful', () => {
     const result = resolveFollowUpPersistenceText({
-      generatedText: 'One useful new detail: doors are already open.',
+      generatedText: 'One useful new detail: gates are already open.',
       insightsData: {
-        insights: [{ cortexName: 'Deep Research', insight: 'Doors opened at 8 PM.' }],
+        insights: [{ cortexName: 'Deep Research', insight: 'Gates opened at 9 AM.' }],
       },
       replaceParentMessage: false,
       voiceMode: false,
@@ -1934,7 +1934,7 @@ describe('resolveFollowUpPersistenceText', () => {
       movedOnAfterParent: true,
     });
 
-    expect(result.text).toBe('One useful new detail: doors are already open.');
+    expect(result.text).toBe('One useful new detail: gates are already open.');
     expect(result.decision.selectedStrategy).toBe('llm_generated');
     expect(result.decision.suppressionReason).toBe('');
   });
@@ -2203,7 +2203,7 @@ describe('resolveFollowUpContinuationContext', () => {
           messageId: 'assistant-a',
           parentMessageId: 'user-a',
           sender: 'AI',
-          text: "You're not late.",
+          text: "You're all set.",
           createdAt: '2026-05-03T03:04:20.000Z',
         },
         {
@@ -2211,14 +2211,14 @@ describe('resolveFollowUpContinuationContext', () => {
           parentMessageId: 'assistant-a',
           sender: 'User',
           isCreatedByUser: true,
-          text: 'I am already getting ready now.',
+          text: 'I am already packing seeds now.',
           createdAt: '2026-05-03T03:04:30.000Z',
         },
         {
           messageId: 'assistant-b',
           parentMessageId: 'user-b',
           sender: 'AI',
-          text: 'You have time.',
+          text: 'You have room.',
           createdAt: '2026-05-03T03:04:35.000Z',
         },
       ],
@@ -2227,8 +2227,8 @@ describe('resolveFollowUpContinuationContext', () => {
 
     expect(result.hasMovedOn).toBe(true);
     expect(result.currentLeafMessageId).toBe('assistant-b');
-    expect(result.contextText).toContain('User: I am already getting ready now.');
-    expect(result.contextText).toContain('Assistant: You have time.');
+    expect(result.contextText).toContain('User: I am already packing seeds now.');
+    expect(result.contextText).toContain('Assistant: You have room.');
   });
 
   test('retains assistant-only result context without marking a new user turn', () => {

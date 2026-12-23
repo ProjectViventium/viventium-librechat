@@ -1044,7 +1044,7 @@ describe('viventium-memory-hardening', () => {
           user_identity: { display_names: ['Test User'] },
           calendar_match: null,
           transcript_caveat_prompt: 'Transcript caveat.',
-          summary: 'Diana and Test User discussed customer discovery. Outcome stayed uncertain.',
+          summary: 'Robin and Test User discussed material selection. Outcome stayed uncertain.',
           summary_created_at: '2026-05-05T10:02:00.000Z',
           raw_char_count: 26,
           supplied_char_count: 26,
@@ -1060,7 +1060,7 @@ describe('viventium-memory-hardening', () => {
 
     expect(prompt).toContain('already detailed summaries generated from local');
     expect(prompt).toContain('"artifactId":"meeting_transcript:abc"');
-    expect(prompt).toContain('Diana and Test User discussed customer discovery');
+    expect(prompt).toContain('Robin and Test User discussed material selection');
     expect(prompt).not.toContain('<transcript>');
     expect(prompt).toContain('empty transcript_summaries array');
   });
